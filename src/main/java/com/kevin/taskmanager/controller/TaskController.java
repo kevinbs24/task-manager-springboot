@@ -5,7 +5,6 @@ import com.kevin.taskmanager.service.TaskService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/tasks")
@@ -18,21 +17,15 @@ public class TaskController {
     }
 
     @GetMapping
-    public ArrayList<Task> getAllTasks() {
+    public ArrayList<Task> getTasks() {
         return taskService.getAllTasks();
     }
 
     @PostMapping
-    public Task createTask(@RequestBody Map<String, String> body) {
-        return taskService.addTask(body.get("description"));
+    public void addTask(@RequestBody String description) {
+        taskService.addTask(description);
     }
-
-    @PutMapping("/{id}")
-    public void updateTask(@PathVariable int id,
-                           @RequestBody Map<String, String> body) {
-        taskService.updateTask(id, body.get("description"));
-    }
-
+    
     @DeleteMapping("/{id}")
     public void deleteTask(@PathVariable int id) {
         taskService.deleteTask(id);

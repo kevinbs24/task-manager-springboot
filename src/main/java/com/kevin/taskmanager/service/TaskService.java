@@ -1,11 +1,12 @@
 package com.kevin.taskmanager.service;
 
-import java.util.ArrayList;
-
 import com.kevin.taskmanager.model.Task;
 import com.kevin.taskmanager.storage.FileStorage;
+import org.springframework.stereotype.Service;
 
-// decide what happens to tasks
+import java.util.ArrayList;
+
+@Service
 public class TaskService {
 
     private final ArrayList<Task> tasks;
@@ -26,35 +27,15 @@ public class TaskService {
         storage.saveTasks(tasks);
     }
 
-    public boolean updateTask(int id, String newDescription) {
-        Task task = findById(id);
-        if (task == null) return false;
-
-        task.setDescription(newDescription);
-        storage.saveTasks(tasks);
-        return true;
-    }
-
-    public boolean deleteTask(int id) {
-        Task task = findById(id);
-        if (task == null) return false;
-
-        tasks.remove(task);
-        storage.saveTasks(tasks);
-        return true;
-    }
-
-    private Task findById(int id) {
-        return tasks.stream()
-                .filter(t -> t.getId() == id)
-                .findFirst()
-                .orElse(null);
-    }
-
     private int generateNextId() {
         return tasks.stream()
                 .mapToInt(Task::getId)
                 .max()
                 .orElse(0) + 1;
+    }
+    
+    public void deleteTask(int id) {
+        tasks.removeIf(task -> task.getId() == id);
+        storage.saveTasks(tasks);
     }
 }

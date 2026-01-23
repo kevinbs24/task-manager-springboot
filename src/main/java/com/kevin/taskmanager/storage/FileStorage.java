@@ -1,15 +1,16 @@
 package com.kevin.taskmanager.storage;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import com.kevin.taskmanager.model.Task;
+import org.springframework.stereotype.Component;
+
 import java.io.File;
 import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-
-// save and load tasks
+@Component
 public class FileStorage {
 
     private static final String FILE_NAME = "tasks.json";
@@ -24,15 +25,12 @@ public class FileStorage {
 
         try (Scanner scanner = new Scanner(file)) {
             String json = scanner.useDelimiter("\\A").next();
-
             ArrayList<Task> tasks = gson.fromJson(
-                json,
-                new TypeToken<ArrayList<Task>>() {}.getType()
+                    json,
+                    new TypeToken<ArrayList<Task>>() {}.getType()
             );
-
             return tasks != null ? tasks : new ArrayList<>();
         } catch (Exception e) {
-            System.out.println("Error loading tasks: " + e.getMessage());
             return new ArrayList<>();
         }
     }
@@ -40,8 +38,6 @@ public class FileStorage {
     public void saveTasks(ArrayList<Task> tasks) {
         try (FileWriter writer = new FileWriter(FILE_NAME)) {
             gson.toJson(tasks, writer);
-        } catch (IOException e) {
-            System.out.println("Error saving tasks: " + e.getMessage());
-        }
+        } catch (Exception ignored) {}
     }
 }
